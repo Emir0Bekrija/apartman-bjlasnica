@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (from the building facade + interior) ---------- */
+@theme {
+  --color-ochre: #c9a24a;
+  --color-ochre-light: #e2c47c;
+  --color-charcoal: #2b2b2e;
+  --color-night: #1c1b1f;
+  --color-stone: #e8dcc4;
+  --color-stone-light: #f3ebdc;
+  --color-walnut: #6b4423;
+  --color-walnut-dark: #4a2e17;
+  --color-cilim: #9e2b25;
+  --color-cilim-dark: #7a1f1a;
+  --color-snow: #faf7f2;
+  --color-led: #ffb347;
+  --color-bosnia: #1f3fa8;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
+
+  --shadow-led: 0 0 24px rgb(255 179 71 / 0.45);
+  --shadow-soft: 0 20px 50px -20px rgb(28 27 31 / 0.35);
+
+  --animate-flicker: flicker 2.4s ease-in-out infinite;
+  --animate-steam: steam 3.2s ease-in-out infinite;
+}
+
+/* Top of the sky in the ski-run picture, so the Olympic section flows straight into it.
+   Same media query as SkiRun's switch to the phone picture. */
+:root {
+  --sky-top: #005bbc;
+  /* lit groomed snow at the bottom of the ski-run picture: the Mountain section starts from it */
+  --slope-snow: #d9e5f4;
+}
+@media (max-aspect-ratio: 4/5) {
+  :root {
+    --sky-top: #0050ad;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.95; transform: scaleY(1); }
+  25% { opacity: 0.8; transform: scaleY(0.94) skewX(1deg); }
+  50% { opacity: 1; transform: scaleY(1.06); }
+  75% { opacity: 0.85; transform: scaleY(0.97) skewX(-1deg); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(8px) scaleX(1); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-36px) scaleX(1.6); }
+}
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12) translate3d(-1%, -1%, 0); }
+}
+
+/* ---------- Falling snow: pure CSS, GPU-composited (transform only), no JS loop ---------- */
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.snow-sway {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.snow-layer {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  top: calc(var(--tile) * -1);
+  height: calc(100% + var(--tile));
+  background-size: var(--tile) var(--tile);
+  will-change: transform;
+  animation: snow-fall var(--dur) linear infinite;
+}
+.snow-far {
+  --tile: 240px;
+  --dur: 40s;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(0.9px 0.9px at 82px 38px, rgb(255 255 255 / 0.51) 60%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 210px 137px, rgb(255 255 255 / 0.67) 60%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 232px 129px, rgb(255 255 255 / 0.53) 60%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 107px 17px, rgb(255 255 255 / 0.67) 60%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 15px 211px, rgb(255 255 255 / 0.78) 60%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 161px 160px, rgb(255 255 255 / 0.52) 60%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 149px 101px, rgb(255 255 255 / 0.57) 60%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 142px 219px, rgb(255 255 255 / 0.63) 60%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 138px 30px, rgb(255 255 255 / 0.67) 60%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 174px 46px, rgb(255 255 255 / 0.67) 60%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 48px 95px, rgb(255 255 255 / 0.71) 60%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 144px 15px, rgb(255 255 255 / 0.65) 60%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 136px 109px, rgb(255 255 255 / 0.64) 60%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 236px 116px, rgb(255 255 255 / 0.57) 60%, transparent 100%);
+}
+.snow-mid {
+  --tile: 320px;
+  --dur: 26s;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(1.4px 1.4px at 92px 124px, rgb(255 255 255 / 0.69) 60%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 253px 175px, rgb(255 255 255 / 0.69) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 37px 60px, rgb(255 255 255 / 0.65) 60%, transparent 100%),
+    radial-gradient(2.0px 2.0px at 175px 77px, rgb(255 255 255 / 0.73) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 39px 285px, rgb(255 255 255 / 0.86) 60%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 160px 174px, rgb(255 255 255 / 0.78) 60%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 296px 233px, rgb(255 255 255 / 0.63) 60%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 138px 242px, rgb(255 255 255 / 0.62) 60%, transparent 100%),
+    radial-gradient(2.0px 2.0px at 158px 295px, rgb(255 255 255 / 0.85) 60%, transparent 100%),
+    radial-gradient(1.9px 1.9px at 145px 197px, rgb(255 255 255 / 0.7) 60%, transparent 100%);
+}
+.snow-near {
+  --tile: 420px;
+  --dur: 16s;
+  opacity: 0.85;
+  background-image:
+    radial-gradient(2.2px 2.2px at 236px 181px, rgb(255 255 255 / 0.73) 60%, transparent 100%),
+    radial-gradient(2.8px 2.8px at 30px 111px, rgb(255 255 255 / 0.73) 60%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 126px 203px, rgb(255 255 255 / 0.92) 60%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 41px 85px, rgb(255 255 255 / 0.84) 60%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 70px 419px, rgb(255 255 255 / 0.84) 60%, transparent 100%),
+    radial-gradient(3.0px 3.0px at 361px 212px, rgb(255 255 255 / 0.87) 60%, transparent 100%);
+}
+.snow-sway-a { animation: snow-sway 9s ease-in-out infinite alternate; }
+.snow-sway-b { animation: snow-sway 13s ease-in-out infinite alternate-reverse; }
+.snow-sway-c { animation: snow-sway 7s ease-in-out infinite alternate; }
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, var(--tile), 0); }
+}
+@keyframes snow-sway {
+  from { transform: translate3d(-18px, 0, 0); }
+  to { transform: translate3d(18px, 0, 0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--color-snow);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* Arabic: same LTR layout as other languages, only the font and per-paragraph text direction change */
+body:lang(ar) {
+  font-family: var(--font-arabic);
+}
+:lang(ar) .font-display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+}
+:lang(ar) :is(p, h1, h2, h3, h4, li, blockquote, label) {
+  unicode-bidi: plaintext;
+}
+
+::selection {
+  background: var(--color-ochre);
+  color: var(--color-night);
+}
+
+/* Ćilim (Bosnian carpet) motif as a subtle texture */
+.cilim-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239e2b25' stroke-width='1.5' opacity='.55'%3E%3Cpath d='M32 4 60 32 32 60 4 32Z'/%3E%3Cpath d='M32 16 48 32 32 48 16 32Z'/%3E%3C/g%3E%3Cpath d='M32 26 38 32 32 38 26 32Z' fill='%23c9a24a' opacity='.6'/%3E%3Cpath d='M0 0h6v6H0zM58 0h6v6h-6zM0 58h6v6H0zM58 58h6v6h-6z' fill='%23c9a24a' opacity='.4'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.cilim-texture-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%236b4423' stroke-width='1.5' opacity='.6'%3E%3Cpath d='M32 4 60 32 32 60 4 32Z'/%3E%3C/g%3E%3Cpath d='M32 16 48 32 32 48 16 32Z' fill='none' stroke='%23c9a24a' stroke-width='1.5' opacity='.8'/%3E%3Cpath d='M32 26 38 32 32 38 26 32Z' fill='%239e2b25' opacity='.55'/%3E%3Cpath d='M0 0h6v6H0zM58 0h6v6h-6zM0 58h6v6H0zM58 58h6v6h-6z' fill='%23c9a24a' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.cilim-border {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 8 0 16 8 8 16Z' fill='%239e2b25'/%3E%3Cpath d='M20 8 28 0 36 8 28 16Z' fill='%23c9a24a'/%3E%3Cpath d='M8 5 11 8 8 11 5 8Z' fill='%23faf7f2'/%3E%3Cpath d='M28 5 31 8 28 11 25 8Z' fill='%232b2b2e'/%3E%3C/svg%3E");
+  background-size: 40px 16px;
+  background-repeat: repeat-x;
+}
+
+/* Groomed piste ("corduroy"), continuing the snow at the bottom of the ski-run picture.
+   Fine groomer ridges, a few long blue shadows and soft sparkles; fades out towards the bottom. */
+.piste-snow {
+  background:
+    radial-gradient(1.2px 1.2px at 30px 40px, rgb(255 255 255 / 0.95) 50%, transparent 100%) 0 0 / 180px 140px,
+    radial-gradient(1px 1px at 120px 95px, rgb(255 255 255 / 0.85) 50%, transparent 100%) 0 0 / 180px 140px,
+    radial-gradient(1.4px 1.4px at 75px 15px, rgb(255 255 255 / 0.9) 50%, transparent 100%) 0 0 / 260px 200px,
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.45) 0 1px, transparent 1px 3px, rgb(84 120 178 / 0.07) 3px 4px, transparent 4px 6px),
+    linear-gradient(168deg, transparent 0 14%, rgb(84 120 178 / 0.12) 18% 24%, transparent 30% 46%, rgb(84 120 178 / 0.08) 50% 53%, transparent 58%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 85%);
+}
+
+/* Vertical wood slats, like the facade and the entrance hall */
+.slats {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(107 68 35 / 0.9) 0 10px,
+    rgb(74 46 23 / 0.95) 10px 12px,
+    transparent 12px 26px
+  );
+}
+
+/* LED strip glow line */
+/* <html data-scrolled> is set by an inline script in app/[locale]/layout.tsx */
+@custom-variant scrolled (:root[data-scrolled] &);
+
+.led-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-led), transparent);
+  box-shadow: 0 0 12px 2px rgb(255 179 71 / 0.55);
+}
+
+.facade-frame {
+  border: 10px solid var(--color-snow);
+  border-radius: 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Warm, slightly muted map tiles to match the palette */
+.location-map .leaflet-tile-pane {
+  filter: saturate(0.75) sepia(0.18) brightness(1.02);
+}
+
+/* Hero entrance: pure CSS, so it plays as soon as the HTML arrives (no JS needed) */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-in-delay {
+  animation-delay: 0.15s;
+}
+
+.ken-burns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ken-burns,
+  .hero-in,
+  .snow-layer,
+  .snow-sway,
+  .animate-flicker,
+  .animate-steam {
+    animation: none !important;
+  }
+}

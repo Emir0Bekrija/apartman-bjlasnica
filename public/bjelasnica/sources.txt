@@ -1,0 +1,37 @@
+Bjelašnica diorama — geographic data
+
+Elevation: Copernicus DEM GLO-30 (approximately 30 m nominal resolution).
+Tile: Copernicus_DSM_COG_10_N43_00_E018_00_DEM.
+Source: https://registry.opendata.aws/copernicus-dem/
+Licence: https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and
+© Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by
+the European Union and ESA; all rights reserved.
+The organisations in charge of the Copernicus programme by law or by
+delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+The tile was cropped, interpolated, and visualized.
+
+Map features: © OpenStreetMap contributors, available under the
+Open Data Commons Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+The rendered extract is available in resort.json in this directory.
+
+Piste names, reference numbers, and difficulty tags come from OpenStreetMap.
+The list contains mapped centerline segments, including unnamed segments and
+segments with repeated names. Length is measured along the horizontal
+centerline. Start and finish elevations are sampled from Copernicus and
+the descent is the difference between them. These are estimates. The route
+measurements and individual ratings have not been surveyed or confirmed by ZOI’84.
+Bjelašnica's summit elevation (2,067 m) is listed by OpenStreetMap and:
+https://bjelasnica.ba/en/portret-en/ski-center/
+
+The display uses 1.12× vertical exaggeration and enlarged lifts, signs,
+skiers and piste widths for readability. Pine locations within mapped
+forest polygons, rocks, slalom and finish gates, chalet appearance, cable
+clearance and sag, and movement are artistic. The apartment marker uses the
+website’s configured coordinates. Build dates, lift operation, piste opening
+and grooming conditions are unverified and can change.
+
+Data extraction: OSM v0.6 bbox endpoint after the Overpass mirrors returned
+errors or no usable Bosnia data. The build script supports Overpass first.
